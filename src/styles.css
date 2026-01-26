@@ -1,0 +1,136 @@
+@font-face {
+    font-family: 'Inter';
+    src: url('./fonts/Inter-Black.woff2') format('woff2'),
+        url('./fonts/Inter-Black.woff') format('woff');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('./fonts/Inter-SemiBold.woff2') format('woff2'),
+        url('./fonts/Inter-SemiBold.woff') format('woff');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('./fonts/Inter-ExtraLightBETA.woff2') format('woff2'),
+        url('./fonts/Inter-ExtraLightBETA.woff') format('woff');
+    font-weight: 200;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('./fonts/Inter-Regular.woff2') format('woff2'),
+        url('./fonts/Inter-Regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+.container{
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    grid-template-columns: 1fr 4fr;
+    height: 100vh;
+    width: 100vw;
+}
+.sidebar{
+    background-color: #F9FAFB;
+    grid-row: 1/-1;
+    display: flex;
+    flex-direction: column;
+    border-right: 2px solid black;
+}
+.sidebarTop{
+    background-color: #111827;
+    color: #E5E7EB;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-weight: 900;
+    padding: 20px;
+    text-align: center;
+    font-size: xx-large;
+    border: 2px solid black;
+}
+.addProject{
+    background-color: #6B7280;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-weight: 600;
+    color: #E5E7EB;
+    padding: 10px 20px;
+}
+.buttonContainer{
+    text-align: center;
+}
+.top1{
+    background-color: #F9FAFB;
+    text-align: center;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-weight: 900;
+    font-size: xx-large;
+    padding: 10px 20px;
+}
+.top2{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #111827;
+    color: #F9FAFB;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-weight: 600;
+    font-size: larger;
+    padding: 10px 20px;
+    border: 2px solid black;
+}
+.addtask{
+    border: none;
+    border-radius: 10px;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-weight: 600;
+    color: #787b88;
+    padding: 10px 20px;
+}
+.workspace{
+    background-color: #adafb7;
+    font-family: cursive;
+    text-align: center;
+    color: #111827;
+    font-size: large;
+}

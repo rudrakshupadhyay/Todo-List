@@ -38,3 +38,11 @@ function deleteTodo(projectid,todoid){
     saveProjects(projectList);
     return true;
 }
+function getProjects(){
+    return projectList;
+}
+function getProjectid(projectid) {
+    return projectList.find(project => project.id === projectid ); 
+}
+export { createProject , createToDo , initApp , deleteProject , deleteTodo ,
+    getProjectid , getProjects };
