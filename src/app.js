@@ -1,6 +1,6 @@
 import Project from "./project";
 import Todo from "./todo";
-const projectList = [];
+export const projectList = [];
 function createProject(name) {
     let newProject  = new Project(name);
     projectList.push(newProject);
