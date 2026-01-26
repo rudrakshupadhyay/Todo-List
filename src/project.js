@@ -1,5 +1,6 @@
 export default class Project{
     constructor(name){
+        this.id = crypto.randomUUID();//project id
         this.name = name;
         this.todos = [];
     }
