@@ -1,4 +1,5 @@
-import { createProject , getProjects , deleteProject } from "./app";
+import { createProject , getProjects , deleteProject , createToDo } from "./app";
+import Project from "./project";
 export function makeProjects(activeProject){
     const arr = getProjects();
     let projectlist = document.querySelector(".projectlist");
@@ -32,6 +33,27 @@ function putName(){
     const projectName = document.querySelector(".projectName");
     projectName.textContent = activePrj.dataset.name;
 }
+const workspace = document.querySelector(".workspace");
+function renderWorkspace(activeProjId){
+    const arr = getProjects();
+    const activeIdx = arr.findIndex(curr => curr.id === activeProjId);
+    const arrTodos = arr[activeIdx].todos;
+    workspace.innerHTML = "";
+    arrTodos.forEach(currtodo => {
+        const newToDo = document.createElement("div");
+        //inside newToDO
+        const todoName = document.createElement("div");
+        todoName.classList.add("todoName");
+        todoName.textContent = currtodo.title;
+        const todobutton = document.createElement("div");
+        todobutton.classList.add("todobutton");
+        //inside tobutton
+        const newdate = document.createElement("div");
+        newdate.textContent = currtodo.dueDate;
+        //// do project furstehfgdfs///////
+    });
+
+}
 (() => {
     const addProject = document.querySelector(".addProject");
     addProject.addEventListener("click", () => {
@@ -60,4 +82,38 @@ function putName(){
         }        
     })
 })();
+// notes
+const formWindow = document.querySelector(".formWindow");
+(() => {
+    const addtask = document.querySelector(".addtask");
+    addtask.addEventListener("click", () => {
+        formWindow.style.display = "flex";
+    });
+})();
+
+// colse
+(()=> {
+    const formclose = document.querySelector(".formclose");
+    formclose.addEventListener("click",() => {
+        formWindow.style.display = "none";
+    });
+})();
+(() => {
+    const form = document.querySelector(".formElement");
+    form.addEventListener("submit",(e) => {
+        e.preventDefault();
+        const data = {
+            title: form.title.value,
+            description: form.description.value,
+            duedate: form.duedate.value,
+            priority: form.priority.value,
+            notes: form.notes.value
+        }
+        const arrCurrprj = Array.from(document.querySelectorAll(".currprj"));
+        const activePrj = arrCurrprj.find(currPrj => currPrj.classList.contains("active"));
+        const activeProjId = activePrj.dataset.id;
+        createToDo(data.title,data.description,data.duedate,data.priority,data.notes,activeProjId);
+    });
+});
+
 

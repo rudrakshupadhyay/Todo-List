@@ -203,6 +203,7 @@ select {
     height: 75%;
     width: 50%;
     border-radius: 10px;
+    position: relative;
 }
 .formElement{
     display: flex;
@@ -228,4 +229,15 @@ label{
     color: #787b88;
     border-radius: 10px;
     padding: 5px 10px;
+}
+.formclose{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    border: 2px solid rgb(141, 0, 0);
+    color: rgb(141, 0, 0);
+    background-color: rgb(221, 132, 132);
+    padding: 0 5px;
+    cursor: pointer; 
+    font-size: xx-large;  
 }

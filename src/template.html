@@ -42,13 +42,12 @@
                     <input type="text" name="title" id="title" required>
                 </div>
                 <div class="currInput">
-                    <label for="description">Description</label>
+                    <label for="description" value="No Description">Description</label>
                     <input type="text" name="description" id="description">
                 </div>
                 <div class="currInput">
                     <label for="duedate">Due date</label>
-                    <input type="date" name="duedate" id="duedate">
-                    
+                    <input type="date" name="duedate" id="duedate" required>
                 </div>
                 <div class="currInput">
                     <label for="priority">Priority</label>
@@ -65,10 +64,11 @@
                     name="notes"
                     placeholder="Add extra details (optional)"
                     rows="4"
-                    ></textarea>
+                    >No Notes</textarea>
                 </div>
-                <div><button class="summToDo">ADD</button></div>
+                <div><button type="submit" class="summToDo">ADD</button></div>
             </form>
+            <span class="formclose">&#10060;</span>
         </div>
     </div>
 </body>
