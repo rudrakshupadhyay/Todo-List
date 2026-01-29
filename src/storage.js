@@ -1,7 +1,8 @@
 const storage_key = "projects_toDo";
 
-export function localStorage(){
-    return JSON.parse(localStorage.getItem(storage_key));
+export function loadStorage() {
+    const raw = localStorage.getItem(storage_key);
+    return raw ? JSON.parse(raw) : [];
 }
 
 export function saveProjects(projectList){

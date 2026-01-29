@@ -1,20 +1,23 @@
 import Project from "./project";
 import Todo from "./todo";
-import { localStorage , saveProjects } from "./storage"
+import { loadStorage , saveProjects } from "./storage"
 const projectList = [];
 function createProject(name) {
     let newProject  = new Project(name);
     projectList.push(newProject);
+    saveProjects(projectList);
 }
 function createToDo(title,description,dueDate,priority,notes,projectid){
     let newToDO = new Todo(title,description,dueDate,priority,notes);
     let idx = projectList.findIndex(project => project.id === projectid);
     projectList[idx].addTodo(newToDO);
+    saveProjects(projectList);
 }
 function initApp(){
-    const storedproject = localStorage();
+    const storedproject = loadStorage();
     if(storedproject.length === 0){
         createProject("Default");
+        saveProjects(projectList);
     }
     else{
         projectList.push(...storedproject);
