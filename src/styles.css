@@ -198,7 +198,7 @@ select {
     justify-content: center;
     align-items: center;
 }
-.formBox{
+.formBox , .showToDo{
     background-color: #787b88;
     height: 75%;
     width: 50%;
@@ -230,7 +230,7 @@ label{
     border-radius: 10px;
     padding: 5px 10px;
 }
-.formclose{
+.formclose , .showToDoClose{
     position: absolute;
     top: 10px;
     right: 10px;
@@ -240,4 +240,53 @@ label{
     padding: 0 5px;
     cursor: pointer; 
     font-size: xx-large;  
+}
+.openToDo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 100;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+.showToDo{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding-top: 10px;
+}
+.showToDo > div {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-weight: 900;
+}
+.showToDoNotes{
+    background-color: #111827;
+    width: 70%;
+    padding: 20px;
+    border-radius: 10px;
+    color: #F9FAFB;
+    height: 200px;
+    overflow: auto;
+}
+.showToDoDescription{
+    background-color: rgb(65, 175, 211);
+    width: 70%;
+    padding: 20px;
+    border-radius: 10px;
+    color: #F9FAFB;
+    height: 70px;
+    overflow: hidden;
+}
+.showToDoName{
+    color: yellow;
+    font-size: xx-large;
+}
+.showToDoPriority{
+    font-size: xx-large;
+    
 }
