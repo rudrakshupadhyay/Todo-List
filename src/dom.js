@@ -10,7 +10,11 @@ export function makeProjects(activeProject){
         newProject.dataset.name = curr.name;
         newProject.classList.add("currprj");
         newProject.dataset.id = curr.id;
-        if(index === activeProject) newProject.classList.add("active");
+        if(index === activeProject){
+            newProject.classList.add("active");
+            const activeProjId = curr.id;
+            renderWorkspace(activeProjId);
+        }
         const emo = document.createElement("span");
         emo.classList.add("cross");
         emo.innerHTML = "&#10060;";
@@ -19,6 +23,7 @@ export function makeProjects(activeProject){
         projectlist.append(newProject);
         putName()
     });
+
 }
 
 function removeActive(){
@@ -38,7 +43,8 @@ function renderWorkspace(activeProjId){
     const arr = getProjects();
     const activeIdx = arr.findIndex(curr => curr.id === activeProjId);
     const arrTodos = arr[activeIdx].todos;
-    workspace.innerHTML = "";
+    if(arrTodos.length > 0) workspace.innerHTML = "";
+    else workspace.textContent = "No task yet. Create one by click on the ADD NEW TASK button";
     arrTodos.forEach(currtodo => {
         const newToDo = document.createElement("div");
         //inside newToDO
@@ -50,7 +56,18 @@ function renderWorkspace(activeProjId){
         //inside tobutton
         const newdate = document.createElement("div");
         newdate.textContent = currtodo.dueDate;
-        //// do project furstehfgdfs///////
+        const editToDO = document.createElement("div");
+        editToDO.classList.add("editToDO");
+        editToDO.textContent = "Edit";
+        const div = document.createElement("div");
+        // inside div
+        const deleteToDo = document.createElement("button");
+        deleteToDo.classList.add("deleteToDo");
+        deleteToDo.textContent = "Delete";
+        div.append(deleteToDo);
+        todobutton.append(newdate,editToDO,div);
+        newToDo.append(todoName,todobutton);
+        workspace.append(newToDo);
     });
 
 }
@@ -78,7 +95,9 @@ function renderWorkspace(activeProjId){
             if(e.target.classList.contains("active")) return;
             removeActive();
             e.target.classList.add("active");
-            putName()
+            putName();
+            const activeProjId = e.target.dataset.id;
+            renderWorkspace(activeProjId);
         }        
     })
 })();
@@ -113,7 +132,10 @@ const formWindow = document.querySelector(".formWindow");
         const activePrj = arrCurrprj.find(currPrj => currPrj.classList.contains("active"));
         const activeProjId = activePrj.dataset.id;
         createToDo(data.title,data.description,data.duedate,data.priority,data.notes,activeProjId);
+        renderWorkspace(activeProjId);
+        form.reset();
+        formWindow.style.display = "none";
     });
-});
+})();
 
 
