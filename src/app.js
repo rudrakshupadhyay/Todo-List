@@ -8,11 +8,8 @@ function createProject(name) {
     saveProjects(projectList);
 }
 function createToDo(title,description,dueDate,priority,notes,projectid){
-    console.log(projectid);
     let newToDO = new Todo(title,description,dueDate,priority,notes);
     let idx = projectList.findIndex(project => project.id === projectid);
-    console.log("idx =", idx);
-    console.log("projectList =", projectList);
     projectList[idx].todos.push(newToDO);
     saveProjects(projectList);
 }
