@@ -4,4 +4,3 @@ import "./styles.css";
 initApp();
 makeProjects(0);
 console.log(getProjects());
-console.log("hello bro");

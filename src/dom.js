@@ -1,4 +1,4 @@
-import { createProject , getProjects , deleteProject , createToDo , deleteTodo ,getProjectid , saveProjects } from "./app";
+import { createProject , getProjects , deleteProject , createToDo , deleteTodo ,getProjectid , updateTodo } from "./app";
 
 export function makeProjects(activeProject){
     const arr = getProjects();
@@ -35,6 +35,7 @@ function removeActive(){
 function putName(){
     const arrCurrprj = Array.from(document.querySelectorAll(".currprj"));
     const activePrj = arrCurrprj.find(currPrj => currPrj.classList.contains("active"));
+    if (!activePrj) return;
     const projectName = document.querySelector(".projectName");
     projectName.textContent = activePrj.dataset.name;
 }
@@ -42,6 +43,7 @@ const workspace = document.querySelector(".workspace");
 function renderWorkspace(activeProjId){
     const arr = getProjects();
     const activeIdx = arr.findIndex(curr => curr.id === activeProjId);
+    if (activeIdx === -1) return;
     const arrTodos = arr[activeIdx].todos;
     if(arrTodos.length > 0) workspace.innerHTML = "";
     else workspace.textContent = "No task yet. Create one by click on the ADD NEW TASK button";
@@ -137,19 +139,7 @@ function fillForm(data) {
     form.elements["priority"].value = data.priority || "";
     form.elements["notes"].value = data.notes || "";   // ← textarea
 }
-function updateTodo(editingProjectId, editingTodoId,data){
-    const prj = getProjectid(editingProjectId);
-    if (!prj) return;
-    const arrToDo = prj.todos;
-    const setToDO = arrToDo.find(curr => curr.id === editingTodoId);
-    if (!setToDO) return;
-    setToDO.title = data.title;
-    setToDO.description = data.description;
-    setToDO.dueDate  = data.duedate;
-    setToDO.priority = data.priority;
-    setToDO.notes = data.notes;
-    saveProjects(getProjects());
-}
+
 const openToDo = document.querySelector(".openToDo");
 function showToDo(prjId,toDoId){
     openToDo.innerHTML = "";

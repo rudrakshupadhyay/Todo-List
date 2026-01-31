@@ -1,10 +1,10 @@
-export default class Todo{
-    constructor(title,description,dueDate,priority,notes){
-        this.id = crypto.randomUUID();//todo id
-        this.title = title;
-        this.description = description;
-        this.dueDate = dueDate;
-        this.priority = priority;
-        this.notes = notes;
-    }
+export default function createTodo(title, description, dueDate, priority, notes) {
+    return {
+        id: crypto.randomUUID(),
+        title,
+        description,
+        dueDate,
+        priority,
+        notes
+    };
 }

@@ -1,14 +1,14 @@
-import Project from "./project";
-import Todo from "./todo";
+import createProjectObject from "./project";
+import createTodo from "./todo";
 import { loadStorage , saveProjects } from "./storage"
 const projectList = [];
 function createProject(name) {
-    let newProject  = new Project(name);
+    let newProject = createProjectObject(name);
     projectList.push(newProject);
     saveProjects(projectList);
 }
 function createToDo(title,description,dueDate,priority,notes,projectid){
-    let newToDO = new Todo(title,description,dueDate,priority,notes);
+    let newToDO = createTodo(title,description,dueDate,priority,notes);
     let idx = projectList.findIndex(project => project.id === projectid);
     projectList[idx].todos.push(newToDO);
     saveProjects(projectList);
@@ -47,5 +47,18 @@ function getProjects(){
 function getProjectid(projectid) {
     return projectList.find(project => project.id === projectid ); 
 }
+function updateTodo(editingProjectId, editingTodoId,data){
+    const prj = getProjectid(editingProjectId);
+    if (!prj) return;
+    const arrToDo = prj.todos;
+    const setToDO = arrToDo.find(curr => curr.id === editingTodoId);
+    if (!setToDO) return;
+    setToDO.title = data.title;
+    setToDO.description = data.description;
+    setToDO.dueDate  = data.duedate;
+    setToDO.priority = data.priority;
+    setToDO.notes = data.notes;
+    saveProjects(getProjects());
+}
 export { createProject , createToDo , initApp , deleteProject , deleteTodo ,
-    getProjectid , getProjects , saveProjects };
+    getProjectid , getProjects , updateTodo };
