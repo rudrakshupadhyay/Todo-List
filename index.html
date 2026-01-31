@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo-List</title>
+<script defer src="main.js"></script></head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="sidebarTop">Projects</div>
+            <div class="projectlist">
+                <!-- <div class="currprj active">Project 1 <span class="cross">&#10060;</span></div>
+                <div class="currprj">Project 2 <span class="cross">&#10060;</span></div> -->
+            </div>
+            <div class="buttonContainer"><button class="addProject">Add New Project</button></div>
+        </div>
+        <div class="top1">To-Do App</div>
+        <div class="top2">
+            <div class="currProject">
+                <span>Current Project:</span>
+                <span class="projectName"></span>
+            </div>
+            <button class="addtask">Add New Task</button>
+        </div>
+        <div class="workspace"> No task yet. Create one by click on the ADD NEW TASK button 
+            <!-- <div class="toDoBar">
+                <div class="todoName">Note</div>
+                <div class="todobutton">
+                    <div>25-12-2006</div>
+                    <div class="editToDO">Edit</div>
+                    <div><button class="deleteToDo">Delete</button></div>
+                </div>
+            </div> -->
+        </div>
+    </div>
+    <div class="formWindow">
+        <div class="formBox">
+            <form action="" class="formElement">
+                <div class="currInput">
+                    <label for="title">Title</label>
+                    <input type="text" name="title" id="title" required>
+                </div>
+                <div class="currInput">
+                    <label for="description" value="No Description">Description</label>
+                    <input type="text" name="description" id="description">
+                </div>
+                <div class="currInput">
+                    <label for="duedate">Due date</label>
+                    <input type="date" name="duedate" id="duedate" required>
+                </div>
+                <div class="currInput">
+                    <label for="priority">Priority</label>
+                    <select id="priority" name="priority">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                <div class="currInput">
+                    <label for="notes">Notes</label>
+                    <textarea
+                    id="notes"
+                    name="notes"
+                    placeholder="Add extra details (optional)"
+                    rows="4"
+                    >No Notes</textarea>
+                </div>
+                <button type="submit" class="summToDo">ADD</button>
+            </form>
+            <span class="formclose">&#10060;</span>
+        </div>
+    </div>
+    <div class="openToDo">
+        <div class="showToDo">
+        </div>
+    </div>
+</body>
+</html>
